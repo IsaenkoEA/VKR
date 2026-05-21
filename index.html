@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Первый шаг в преподавании | Практик в Вышке</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #0a1c2f;
+      line-height: 1.45;
+      scroll-behavior: smooth;
+    }
+
+    /* контейнер */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* заголовок */
+    .hero {
+      margin-bottom: 2.5rem;
+      border-bottom: 2px solid #e9edf2;
+      padding-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0a1c2f 0%, #1e3a5f 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .hero .sub {
+      color: #2c4c6e;
+      font-size: 1.1rem;
+      border-left: 4px solid #1e4a76;
+      padding-left: 1rem;
+      margin-top: 0.5rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.8rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #4a627a;
+      flex-wrap: wrap;
+    }
+
+    /* табы (навигация по уровням Марцано) */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 40px;
+      transition: all 0.2s ease;
+      color: #3a5a7a;
+    }
+    .tab-btn:hover {
+      background: #f0f4f9;
+      color: #0a1c2f;
+    }
+    .tab-btn.active {
+      background: #1e4a76;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* контент вкладок */
+    .tab-content {
+      display: none;
+      animation: fade 0.2s ease;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* карточки и сетка */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e9edf2;
+      border-radius: 24px;
+      padding: 1.4rem 1.6rem;
+      transition: all 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .card:hover {
+      border-color: #cbdde9;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: #0f2e48;
+    }
+    .badge {
+      display: inline-block;
+      background: #eef4fc;
+      color: #1e4a76;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.3px;
+    }
+    .list-styled {
+      padding-left: 1.2rem;
+      margin: 0.8rem 0;
+    }
+    .list-styled li {
+      margin: 0.5rem 0;
+      line-height: 1.45;
+    }
+    .text-note {
+      background: #f8fafc;
+      padding: 1rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: #2c506d;
+      margin: 1rem 0;
+      border-left: 3px solid #1e4a76;
+    }
+    hr {
+      margin: 1.8rem 0;
+      border: none;
+      border-top: 1px solid #e9edf2;
+    }
+    .footer-note {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #8a9bb0;
+      border-top: 1px solid #ecf1f5;
+      padding-top: 2rem;
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 1.2rem;
+      }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      .tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>Первый шаг в преподавании:<br>практик в Вышке</h1>
+    <div class="sub">Онлайн-курс адаптации для новых преподавателей-практиков НИУ ВШЭ</div>
+    <div class="hero-meta">
+      <span>📘 Тип: микрообучение / онбординг</span>
+      <span>🎯 ЦА: практики 30–40 лет (IT, бизнес, наука)</span>
+      <span>⏱ 4–6 недель · 15–20 мин/день</span>
+      <span>🤖 Telegram-бот + SmartLMS</span>
+    </div>
+  </div>
+
+  <!-- навигация по трём системам Марцано + доп. вкладка бриф -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="self">🧭 Само-система<br><span style="font-size:0.7rem; font-weight:normal;">Модуль 0 · Мотивация</span></button>
+    <button class="tab-btn" data-tab="meta">📌 Метакогнитивная система<br><span style="font-size:0.7rem; font-weight:normal;">Цели · Прогресс · Рефлексия</span></button>
+    <button class="tab-btn" data-tab="cog">⚙️ Когнитивная система<br><span style="font-size:0.7rem; font-weight:normal;">Знания · Применение · Синтез</span></button>
+    <button class="tab-btn" data-tab="brief">📋 Бриф & Road-map<br><span style="font-size:0.7rem; font-weight:normal;">Концепция и план</span></button>
+  </div>
+
+  <!-- ==================== ВКЛАДКА 1: САМО-СИСТЕМА ==================== -->
+  <div id="self" class="tab-content active">
+    <div class="grid-2">
+      <div class="card">
+        <div class="badge">Модуль 0 · «Зачем мне это?»</div>
+        <h3>Личные выгоды и мотивация</h3>
+        <p>Практик формулирует собственные цели преподавания и видит ценность курса. Артефакт — <strong>личный план развития</strong>.</p>
+        <div class="text-note">
+          📌 <strong>JTBD (Jobs To Be Done):</strong><br>
+          «Когда я начинаю преподавать в Вышке, имея экспертизу, но без педагогического опыта, я хочу быстро встроиться в академическую среду без отрыва от работы, чтобы провести первую лекцию без стресса».
+        </div>
+        <ul class="list-styled">
+          <li>✅ Рефлексивный лист: «Что я хочу получить от преподавания?»</li>
+          <li>✅ Планирование времени: сколько часов я готов выделить на обучение</li>
+          <li>✅ Личный критерий успеха: как я пойму, что курс прошёл не зря</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">Психология взрослых</div>
+        <h3>Как мы поддерживаем само-систему</h3>
+        <p>На основе андрагогики (Knowles) и теории самодетерминации (Deci & Ryan) курс даёт автономию: гибкие дедлайны, выбор траектории, уважение к профессиональному опыту.</p>
+        <ul class="list-styled">
+          <li>🔹 Сертификат за 50% модулей (план «Б» для занятых)</li>
+          <li>🔹 Возможность пропускать модуль без блокировки прогресса</li>
+          <li>🔹 Telegram-бот напоминает, но не принуждает</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-note">
+      💡 <strong>Дополнительная активность (эффективная практика):</strong> Практик самостоятельно ищет статьи о преподавании, обсуждает с коллегами и фиксирует в «культурном дневнике» — это усиливает внутреннюю мотивацию.
+    </div>
+  </div>
+
+  <!-- ==================== ВКЛАДКА 2: МЕТАКОГНИТИВНАЯ СИСТЕМА ==================== -->
+  <div id="meta" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <div class="badge">Планирование и трекинг</div>
+        <h3>Ставим цели по модулям</h3>
+        <p>Метакогнитивная система по Марцано включает целеполагание, мониторинг прогресса и рефлексию. В курсе:</p>
+        <ul class="list-styled">
+          <li>📌 Гибкие цели: «К концу недели 1 я заполню чек-лист первых 14 дней»</li>
+          <li>📌 Прогресс-бар в боте + бейджи за завершённые микро-юниты</li>
+          <li>📌 Автофидбек после тестов: «Вы набрали 8/10, повторите принципы ПУД»</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">Рефлексия и корректировка</div>
+        <h3>Культурный дневник</h3>
+        <p>Рефлексивный шаблон после каждого модуля:</p>
+        <ul class="list-styled">
+          <li>«Что нового я применил в своей работе?»</li>
+          <li>«Какая стратегия оказалась самой полезной?»</li>
+          <li>«Что я изменю в следующем занятии?»</li>
+        </ul>
+        <div class="text-note" style="margin-top: 12px;">
+          🤖 Напоминания бота: каждое утро — задача на день, в пятницу — рефлексия недели.
+        </div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>📊 Инструменты контроля</h3>
+        <p>Система бейджей + дашборд в LMS: виден процент выполнения модулей, количество сданных заданий, средний балл.</p>
+      </div>
+      <div class="card">
+        <h3>🔄 Адаптивная траектория</h3>
+        <p>При низкой активности (3 дня без действий) бот предлагает план «Б»: 5-минутные микроуроки только в Telegram.</p>
+      </div>
+      <div class="card">
+        <h3>🧠 Эффективная практика</h3>
+        <p>Интервальное повторение: бот повторяет ключевые правила ПУД на 2-й и 7-й день после модуля — борьба с кривой забывания.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ВКЛАДКА 3: КОГНИТИВНАЯ СИСТЕМА ==================== -->
+  <div id="cog" class="tab-content">
+    <h3 style="margin-bottom: 0.5rem;">🧩 Знания → анализ → синтез (4 модуля)</h3>
+    <div class="grid-2">
+      <div class="card">
+        <div class="badge">Модуль 1</div>
+        <h3>Нормативы Вышки: ПУД, СОП</h3>
+        <ul class="list-styled">
+          <li>5 ключевых принципов ПУД (ориентация на результат, компетентностный подход и др.)</li>
+          <li>Чек-лист «Первые 14 дней» (доступен в PDF)</li>
+          <li>Тест на знание ПУД из 10 вопросов с автофидбеком (проходной балл 80%)</li>
+        </ul>
+        <div class="text-note">📄 Фактический артефакт: чек-лист (12 пунктов) + эталонные ответы теста. <em>Текстовая версия прилагается в портфолио.</em></div>
+      </div>
+      <div class="card">
+        <div class="badge">Модуль 2</div>
+        <h3>Как провести занятие? (цикл Колба)</h3>
+        <ul class="list-styled">
+          <li>Схема: опыт → рефлексия → теория → применение</li>
+          <li>Шаблон «10-минутный интерактив» (универсальный)</li>
+          <li>Примеры для IT/бизнеса/науки</li>
+        </ul>
+        <div class="text-note">✨ Интерактивная карта «От опыта к занятию» — прототип в текстовом сценарии (доступен в Приложении).</div>
+      </div>
+      <div class="card">
+        <div class="badge">Модуль 3</div>
+        <h3>Инструменты преподавателя</h3>
+        <ul class="list-styled">
+          <li>Симуляции SmartLMS: пошаговая инструкция со скриншотами</li>
+          <li>Как создать задание, настроить группу, провести вебинар в Zoom/MTS Link</li>
+          <li>Доступ без LMS → демо-ролик + корпоративная почта</li>
+        </ul>
+        <div class="text-note">🖥 Фактический артефакт: инструкция «Как создать задание в SmartLMS» (текст + скриншоты готовы для вставки).</div>
+      </div>
+      <div class="card">
+        <div class="badge">Модуль 4</div>
+        <h3>Оценивание и обратная связь</h3>
+        <ul class="list-styled">
+          <li>Трёхчастный шаблон фидбека (что хорошо → улучшить → как именно)</li>
+          <li>Пример фидбека на кейс (цифровая трансформация)</li>
+          <li>Рубрика оценки пробного занятия (5 критериев, 0–5 баллов)</li>
+        </ul>
+        <div class="text-note">📌 Формирующая обратная связь (Black & Wiliam) встроена в задания.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="badge">⭐ Интегративное итоговое задание</div>
+      <h3>Пробное занятие + рефлексия</h3>
+      <p>Практик записывает фрагмент 10-15 минут (видео или аудио), применяя все 4 модуля. Оценивается по рубрике: ПУД, структура, цифровые инструменты, фидбек, рефлексия. Проходной балл ≥4.0.</p>
+      <div class="text-note">🧪 Эмпирическое подтверждение: подход «рабочие примеры» + автофидбек снижают когнитивную нагрузку (Renkl, 2014; Sweller, 2011).</div>
+    </div>
+  </div>
+
+  <!-- ==================== ВКЛАДКА 4: БРИФ И ROAD-MAP ==================== -->
+  <div id="brief" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <div class="badge">Цель (SMART)</div>
+        <p><strong>Обеспечить, чтобы</strong> к концу онбординга (первые 2 месяца) преподаватель-практик спроектировал, провёл и проанализировал пробное занятие в соответствии с ПУД, получив по рубрике ≥4 из 5 баллов.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Образовательные результаты</div>
+        <ul class="list-styled">
+          <li>1. Ориентироваться в ПУД и СОП</li>
+          <li>2. Проектировать структуру занятия (от опыта к цели)</li>
+          <li>3. Использовать SmartLMS и базовые цифровые инструменты</li>
+          <li>4. Давать конструктивную обратную связь по шаблону</li>
+          <li>5. Интегративный ОР: пробное занятие + рефлексия</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="badge">Учебные технологии</div>
+        <ul class="list-styled">
+          <li>Микрообучение (5–7 мин)</li>
+          <li>Чат-бот «Педсоветчик» (Telegram)</li>
+          <li>Интерактивные симуляции (скриншоты + инструкции)</li>
+          <li>Шаблоны и чек-листы</li>
+          <li>Автофидбек и интервальное повторение</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">Система оценивания</div>
+        <ul class="list-styled">
+          <li>Тесты (автооценка, ≥80%)</li>
+          <li>Практические задания (план занятия, фидбек) → рубрики</li>
+          <li>Итоговое пробное занятие (комплексная рубрика 0–5)</li>
+          <li>Сертификат за 50% модулей (гибкий финал)</li>
+        </ul>
+      </div>
+    </div>
+    <hr>
+    <h3>🗺 Road-map по ADDIE (статус на май 2026)</h3>
+    <div class="grid-3" style="margin-top: 0.5rem;">
+      <div class="card"><strong>📊 Анализ</strong><br>ноя 2025 – янв 2026<br>✅ Завершён: 16 интервью, конкуренты, стейкхолдеры, JTBD</div>
+      <div class="card"><strong>✍️ Проектирование</strong><br>фев – март 2026<br>✅ Завершён: ОР, структура, SJM, сценарии модулей, прототип карты</div>
+      <div class="card"><strong>⚙️ Разработка</strong><br>апр – июнь 2026<br>🔄 В процессе (~70%): лонгриды, инфографика, бот MVP, симуляции</div>
+      <div class="card"><strong>🚀 Внедрение (пилот)</strong><br>авг – окт 2026<br>📅 План: бета-тест, запуск на 1-2 магистерских программах</div>
+      <div class="card"><strong>📈 Оценка</strong><br>ноя – дек 2026<br>📅 План: метрики completion, NPS, SWOT, версия 2.0</div>
+      <div class="card"><strong>🎯 Ключевые метрики</strong><br>Completion ≥55%, CSI ≥4.2, средний балл заданий ≥4.0</div>
+    </div>
+    <div class="text-note">
+      🔎 Подробный план-график задач (диаграмма Ганта) представлен в Приложении 1 к ВКР. Все теоретические источники (Sweller, Mayer, Marzano, Deci & Ryan) размещены в списке литературы.
+    </div>
+  </div>
+
+  <div class="footer-note">
+    📚 База знаний ВКР | Образовательный продукт «Первый шаг в преподавании: практик в Вышке»<br>
+    Теоретическая рамка: когнитивная нагрузка (Свеллер) + мультимедийное обучение (Майер) + персонализированная модель Марцано.
+  </div>
+</div>
+
+<script>
+  // управление вкладками (табами)
+  const tabs = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
+
+  function switchTab(tabId) {
+    contents.forEach(content => {
+      content.classList.remove('active');
+    });
+    const activeContent = document.getElementById(tabId);
+    if (activeContent) activeContent.classList.add('active');
+
+    tabs.forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.getAttribute('data-tab') === tabId) {
+        btn.classList.add('active');
+      }
+    });
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const tabId = btn.getAttribute('data-tab');
+      if (tabId) switchTab(tabId);
+    });
+  });
+
+  // дополнительно: обработка якоря в URL (если нужно)
+  const hash = window.location.hash.slice(1);
+  if (hash && ['self', 'meta', 'cog', 'brief'].includes(hash)) {
+    switchTab(hash);
+  }
+</script>
+</body>
+</html>
